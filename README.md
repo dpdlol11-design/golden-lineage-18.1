@@ -1,0 +1,55 @@
+# LineageOS 18.1 (Android 11) for the Samsung Galaxy S3 mini (GT-I8190, "golden")
+
+Unofficial build. **Beta 1** - 2026-12-05
+
+Android 11 on a 2012 phone with 1 GB RAM and a 3.0 kernel. It runs, but it is slower than
+the Android 9 build (https://github.com/dpdlol11-design/golden-lineage-16.0). If you want the most usable
+phone, take Android 9; this is for people who want to try Android 11.
+
+## What works
+- Display, touch, brightness, screen on/off and wake
+- Wi-Fi (internet, browser)
+- Sound (speaker, headphones), volume
+- Internal storage, adb
+- Light games (e.g. Geometry Dash)
+
+## Not working / known issues
+- **No mobile network / SIM**: Wi-Fi-only build (planned for a later release)
+- **Camera** and **tilt sensor** don't work
+- **USB file transfer (MTP)** doesn't work - use adb
+- Slight "previous/next frame" jitter when scrolling, mostly on the home screen
+- The first sound after a quiet period can start ~1 s late (e.g. clock app)
+- SELinux is **permissive**
+- Low RAM: Android runs in low-RAM mode. Ad-heavy apps/games are much smoother with Wi-Fi off.
+- No JIT on this kernel: the core apps are pre-compiled; other apps get compiled while the
+  phone is idle and charging, so they become faster after the first night.
+- GApps: not tested and not recommended (RAM and system partition are almost full)
+
+## Installation
+1. You need **TWRP**.
+2. Make a backup in TWRP.
+3. Coming from another ROM: *Wipe -> Advanced wipe* Dalvik/ART cache, Cache, System, Data.
+4. Flash `lineage-18.1-20261203-UNOFFICIAL-golden.zip` (check it against the `.sha256` file).
+5. Reboot. The first boot takes several minutes.
+
+## Building from source
+```
+repo init -u https://github.com/LineageOS/android.git -b lineage-18.1
+mkdir -p .repo/local_manifests
+curl -L https://raw.githubusercontent.com/dpdlol11-design/golden-lineage-18.1/main/local_manifests/golden.xml \
+     -o .repo/local_manifests/golden.xml
+repo sync -c -j4
+bash device/samsung/golden/patches-r/apply_patches.sh
+. build/envsetup.sh && lunch lineage_golden-userdebug && mka bacon
+```
+The proprietary Samsung/ST-Ericsson blobs (vendor/samsung/golden) are not included;
+extract them from the stock firmware / an existing golden ROM.
+
+## Source
+- Device tree: https://github.com/dpdlol11-design/android_device_samsung_golden/tree/lineage-18.1-golden
+- Kernel: https://github.com/dpdlol11-design/android_kernel_samsung_golden/tree/r-golden
+- All other source changes: `device/samsung/golden/patches-r/`
+
+## Credits
+LineageOS, oguzbakir (golden device tree), 3liteking148 (golden kernel / cm-14.1 work),
+and everyone who kept the S3 mini alive.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="golden-gh" fetch="https://github.com/" />
+  <project name="dpdlol11-design/android_device_samsung_golden" path="device/samsung/golden" remote="golden-gh" revision="lineage-18.1-golden" />
+  <project name="dpdlol11-design/android_kernel_samsung_golden" path="kernel/samsung/golden" remote="golden-gh" revision="r-golden" />
+</manifest>
